@@ -45,6 +45,7 @@ services:
       # Gamme de l'interface, choisie dans la page Thème du Hub.
       SOCLE_THEME: "{{hub.gamme}}"
       SOCLE_DISPOSITION: "{{hub.disposition}}"
+      SOCLE_SUPPORT: "{{config.SOCLE_SUPPORT}}"
       SOCLE_URL_PUBLIQUE: "{{config.SOCLE_URL_PUBLIQUE}}"
       SOCLE_SMTP_HOTE: "{{config.SOCLE_SMTP_HOTE}}"
       SOCLE_SMTP_PORT: "{{config.SOCLE_SMTP_PORT}}"
