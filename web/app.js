@@ -53,7 +53,9 @@ const TOUCHES_ARRET_FRAPPE = new Set(['Delete', 'Backspace', 'Escape']);
 appliquerTheme();
 const SERVICE = 'ProxLab';
 const api = new Api({ surDeconnexion: () => location.reload() });
+import { updateNotice } from './socle/updates.js';
 const session = await porte({ api, service: SERVICE, marque: logoMarque(20), sousTitre: 'grappe Proxmox VE' });
+const updates = session.session.compte.role === 'admin' ? updateNotice('/api/compte/update', session.session.compte.identifiant) : null;
 const moi = session.session.compte;
 const admin = moi.role === 'admin';
 const membre = moi.role !== 'lecture';
@@ -209,6 +211,7 @@ const app = h('div', { class: 'app' },
       h('button', { class: 'btn sm flat plein', type: 'button', onclick: async () => { await api.post('/api/compte/deconnexion'); location.reload(); } }, icone('sortie', 14), 'Se déconnecter'))),
   h('div', { class: 'voile-rail', onclick: () => app.classList.remove('menu-ouvert') }),
   h('main', { class: 'main' },
+    updates?.bar,
     h('header', { class: 'top' },
       h('button', { class: 'ghost menu', type: 'button', 'aria-label': 'Menu', onclick: () => app.classList.toggle('menu-ouvert') }, icone('menu')),
       h('div', { class: 'topright' }, basculeTheme(), h('div', { class: 'who', title: moi.identifiant, text: moi.identifiant.slice(0, 2).toUpperCase() }))),
@@ -2291,6 +2294,7 @@ async function pageReglages() {
   const [{ liaison }, { alertes }] = await Promise.all([api.get('/api/liaison'), api.get('/api/alertes')]);
   return h('div', { class: 'page' },
     h('div', { class: 'headrow' }, h('div', {}, h('h1', { class: 'title', text: 'Réglages' }), h('p', { class: 'lede', text: 'Liaison à la grappe et envoi des alertes. Chaque enregistrement demande un renfort récent.' }))),
+    updates?.settings,
     carteLiaison(liaison), carteAlertes(alertes));
 }
 let champs = 0;
